@@ -1,0 +1,12 @@
+path: C:/Users/ddnan/trafficmindai/datasets/raw/idd_yolo
+train: train/images
+val: val/images
+test: test/images
+names:
+  0: car
+  1: motorcycle
+  2: scooter
+  3: auto_rickshaw
+  4: bus
+  5: truck
+  6: van

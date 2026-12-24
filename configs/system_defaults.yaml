@@ -1,0 +1,39 @@
+vehicle_classes:
+- motorcycle
+- scooter
+- car
+- auto_rickshaw
+- bus
+- truck
+- van
+- other
+helmet_statuses:
+- worn
+- not_worn
+- uncertain
+- not_applicable
+seatbelt_statuses:
+- worn
+- not_worn
+- uncertain
+- not_applicable
+signal_states:
+- red
+- yellow
+- green
+- unknown
+tracking:
+  tracker_type: bytetrack
+  track_buffer: 45
+  match_thresh: 0.75
+  detection_frame_stride: 2
+retention_policy:
+  raw_video_days: 30
+  evidence_days: 90
+quality_gate:
+  MIN_CROP_SHARPNESS: 60.0
+  MIN_CROP_BRIGHTNESS: 28.0
+  MAX_CROP_BRIGHTNESS: 235.0
+models:
+  vehicle_model_path: model_weights/vehicle_best.pt
+  vehicle_fallback_path: model_weights/yolo26s.pt

@@ -1,0 +1,8 @@
+path: C:/Users/ddnan/trafficmindai/datasets/processed/seatbelt_yolo
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: seatbelt_worn
+  1: no_seatbelt

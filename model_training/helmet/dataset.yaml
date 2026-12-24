@@ -1,0 +1,8 @@
+path: C:/Users/ddnan/trafficmindai/datasets/raw/hf_helmet_10k
+train: train/images
+val: val/images
+test: test/images
+
+names:
+  0: helmet_worn
+  1: no_helmet

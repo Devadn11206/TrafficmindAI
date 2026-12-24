@@ -1,0 +1,7 @@
+path: C:/Users/ddnan/trafficmindai/datasets/processed/plate_yolo
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: license_plate
