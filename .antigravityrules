@@ -1,0 +1,44 @@
+# TRAFFICMIND AI — Architectural Governance & Engineering Rules
+
+## 1. Project Identity
+- **TRAFFICMIND AI** is an end-to-end intelligent traffic surveillance, violation detection, and road analytics platform.
+- It is NOT a monolithic script or demo. Every component must be production-structured, modular, and testable.
+
+## 2. Architecture
+- Strictly modular monorepo:
+  - `ai_engine/` — Inference pipelines, tracking, cropping, OCR, calibration
+  - `backend/` — FastAPI application, SQLAlchemy 2.0 models, Pydantic v2 schemas, services, workers
+  - `frontend/` — React + TypeScript + Tailwind CSS + Recharts command-center UI
+  - `datasets/` — Raw, annotated, processed, and split datasets
+  - `model_training/` — Training and evaluation scripts
+  - `model_weights/` — Local model weight binaries (gitignored)
+  - `scripts/` — Setup, verification, and operational scripts
+  - `configs/` — Central YAML/JSON configuration files
+  - `docs/` — Architecture, API, and operational documentation
+  - `docker/` — Docker Compose and containerization manifests
+- Never place ML inference, tracking, and API logic in single giant files.
+
+## 3. Vehicle-Centric Correlation
+- Every detection, occupant, helmet/seatbelt status, OCR plate read, calibrated speed, and violation MUST bind to a persistent camera-level `vehicle_track` (`track_id`).
+- Never fabricate or hallucinate unreadable license plates or uncertain predictions. Use explicit `uncertain` / `null` states when confidence is below threshold.
+
+## 4. Hardware & 4 GB VRAM Discipline
+- Target dev machine: Windows, Intel i5, 16 GB RAM, NVIDIA RTX 3050 Laptop GPU (4 GB VRAM), 512 GB SSD.
+- Never load multiple heavy models simultaneously into VRAM.
+- Run specialist models (helmet, seatbelt, ANPR) on cropped regions.
+- Use FP16 (`half=True`) where supported.
+- Execute sequential/managed inference pipelines with explicit memory discipline.
+
+## 5. Database & Time
+- PostgreSQL is the relational source of truth.
+- All timestamps MUST be stored in UTC (`TIMESTAMP WITH TIME ZONE`) and converted to the configured local timezone only at presentation.
+
+## 6. Frontend UX Standard
+- Clean, light, high-density traffic command-center UI using React + TypeScript + Tailwind CSS + Recharts.
+- Neutral light background (`#F8FAFC` / `#FFFFFF`), crisp borders, compact data tables, readable typography.
+- Zero dark neon/sci-fi gimmicks.
+
+## 7. Code & Testing Discipline
+- Full Python type hints (Pydantic v2, SQLAlchemy 2.0).
+- Strict TypeScript types.
+- Pytest tests required for every phase.
